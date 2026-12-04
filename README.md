@@ -21,3 +21,12 @@ cp ./config/env/.env.conf ./.env
 docker compose up -d --build
 docker compose exec web composer install
 ```
+
+### Mettre à jour les données du volume 
+Si on doit mettre à jour la DB disponible sur `config\db\init.sql`
+On peut supprimer le volume et lancer la creation à nouveau
+
+```bash
+docker compose down -v
+docker compose up -d --build
+```

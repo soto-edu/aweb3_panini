@@ -21,9 +21,16 @@ class EquipesController extends RenderController
     {
         $id = (int) $args['id'];
         $equipe = Equipe::findById($id);
-        $page = 'equipe';
-        return $this->render($response, $page, [
+
+        if ($equipe === null) {
+            $response->getBody()->write('Équipe introuvable');
+            return $response->withStatus(404);
+        }
+
+        return $this->render($response, 'equipe', [
             'equipe' => $equipe,
+            'joueurs' => $equipe->getJoueurs(),
+            'vignettes' => $equipe->getVignettes(),
         ]);
     }
 }
