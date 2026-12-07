@@ -42,6 +42,17 @@ CREATE TABLE vignettes_joueurs (
         ON DELETE CASCADE
 );
 
+CREATE TABLE users (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    role ENUM('admin', 'moderateur') NOT NULL,
+    equipe_id INT UNSIGNED NULL,
+    CONSTRAINT fk_users_equipe
+        FOREIGN KEY (equipe_id) REFERENCES equipes(id)
+        ON DELETE SET NULL
+);
+
 INSERT INTO equipes (pays) VALUES
 ('Colombie'),
 ('Suisse'),
@@ -74,3 +85,17 @@ INSERT INTO vignettes_joueurs (vignette_id, joueur_id) VALUES
 (2, 2),
 (3, 3),
 (4, 4);
+
+INSERT INTO users (email, password_hash, role, equipe_id) VALUES
+(
+    'admin@panini.local',
+    '$2y$10$y/q/5uReYlyPguuVxGr0ye6o1YOj6qnPmznLVBL1zX0beHegtlltq',
+    'admin',
+    NULL
+),
+(
+    'modo@panini.local',
+    '$2y$10$IOw1UuIaMVlV2kZC6iC8kugc/D3JPNm25Onq5Nk1G3QaJhpFvEGba',
+    'moderateur',
+    1
+);

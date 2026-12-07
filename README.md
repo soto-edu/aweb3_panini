@@ -30,3 +30,7 @@ On peut supprimer le volume et lancer la creation à nouveau
 docker compose down -v
 docker compose up -d --build
 ```
+
+### Comptes de test
+- User : admin ; Mdp : admin123 
+- User : moderateur ; Mdp : mod123 
