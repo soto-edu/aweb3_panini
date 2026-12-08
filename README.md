@@ -32,5 +32,5 @@ docker compose up -d --build
 ```
 
 ### Comptes de test
-- User : admin ; Mdp : admin123 
-- User : moderateur ; Mdp : mod123 
+- Email : admin@panini.local ; Mdp : admin123 
+- Email : modo@panini.local ; Mdp : mod123 
